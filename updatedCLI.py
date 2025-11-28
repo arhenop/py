@@ -14,14 +14,21 @@ def load_transactions():
 
 transanction = load_transactions()
 
-def save_transaction(items, total):
+def save_transaction(items, total, method):
     receipt_id = str(uuid.uuid4())
     trans = {
         "receipt_id": receipt_id,
         "datetime": str(datetime.datetime.now()),
         "items": items,
-        "total": total
+        "total": total,
+        "method": method
     }
+
+    with open("transactions.json", "a") as file:
+        file.write(json.dumps(trans) + "\n")
+
+    print("\nSaved to transactions.json")
+    print(f"Receipt ID: {receipt_id}\n")
 
 def clear():
     os.system("cls")
@@ -41,6 +48,7 @@ products = [
 ]
 while er == 2:  
     et = 2
+    clear()
     user = input("Enter User: ")
     password = input("Enter Password: ")
     if user == adminUser and password == adminPass:
@@ -80,7 +88,7 @@ while er == 2:
                     continue
 
                 selected = transanction[choice - 1]
-
+                clear()
                 print("\n===== TRANSACTION DETAILS =====")
                 print(f"Receipt ID: {selected['receipt_id']}")
                 print(f"Datetime:   {selected['datetime']}")
@@ -88,7 +96,9 @@ while er == 2:
                 for item in selected["items"]:
                     print(f" - {item['name']} x{item['qty']} = ₱{item['total']}")
                 print(f"TOTAL: ₱{selected['total']}")
+                print(f"Paid Using {selected['method']}")
                 print("===============================\n")
+        
 
             elif choose == 2:
                 print("1. Back to login")
@@ -162,13 +172,18 @@ while er == 2:
                             else:
                                 print("There's no such product")
                 clear()
+                print("How would you like to pay?")
+                print("type \"Cash\" if cash and \"Card\" if through virtual or card")
+                method = input("Please Choose: ")
+                method = method.lower()
                 print("\n===== RECEIPT =====")
                 for c in cart:
                     print(f"{c['name']} x{c['qty']} - ₱{c['total']}")
                 print("-------------------")
                 print(f"TOTAL: ₱{total}")
+                print("Payment Method:", method)
                 print("===================")
-                save_transaction(cart, total)
+                save_transaction(cart, total, method)
                     
             elif choose == 2:
                 clear()
