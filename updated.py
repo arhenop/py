@@ -143,20 +143,32 @@ while er == 2:
                             print(i['name'], "x", i['qty'], "- ₱", i['total'], )
                         print("=================")
                     if item.lower() == "done":
-                        clear()
-                        print("How would you like to pay?")
-                        print("type \"Cash\" if cash and \"Card\" if through virtual or card")
-                        method = input("Please Choose: ")
-                        method = method.lower()
-                        print("\n===== RECEIPT =====")
-                        for c in cart:
-                            print(f"{c['name']} x{c['qty']} - ₱{c['total']}")
-                        print("-------------------")
-                        print(f"TOTAL: ₱{total}")
-                        print("Payment Method:", method)
-                        print("===================")
-                        save_transaction(cart, total, method)
-                        break
+                        if cart == []:
+                            print("Cart is empty")
+                        else:
+                            clear()
+                            print("How would you like to pay?")
+                            print("type \"Cash\" if cash and \"Card\" if through virtual or card and \"cancel\" to Cancel")
+                            method = input("Please Choose: ")
+                            method = method.lower()
+                            if method.lower() == "cancel":
+                                for i in cart:
+                                    print(i['name'], "x", i['qty'], "- ₱", i['total'], )
+                                print("=================")
+                                print("Type \"Done\" if you're Finish, \"clear\" to Clear Cart, \"view\" to View Cart, or \"cancel\" to cancel and go back to menu")
+                                for i in products:
+                                    print(i['name'], "-  ₱", i['price'])
+                                continue
+                            else:
+                                print("\n===== RECEIPT =====")
+                                for c in cart:
+                                    print(f"{c['name']} x{c['qty']} - ₱{c['total']}")
+                                print("-------------------")
+                                print(f"TOTAL: ₱{total}")
+                                print("Payment Method:", method)
+                                print("===================")
+                                save_transaction(cart, total, method)
+                                break
                     if item.lower() == "clear":
                         cart.clear()
                         total = 0
